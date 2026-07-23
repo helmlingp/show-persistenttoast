@@ -32,7 +32,7 @@
     .\Show-PersistentToast.ps1 -Title "Reboot Required" -Message "Please save your work and restart your device."
 
 .EXAMPLE
-    .\Show-PersistentToast.ps1 -Title "Update Available" -Message "A new app update is ready to install." -ImageSrc "C:\Images\icon.png"
+    .\Show-PersistentToast.ps1 -Title "A popup notification" -Message "This is a message to tell the user to do something prior to doing something" -ImageSrc "C:\Program Files (x86)\Airwatch\AgentUI\Resources\hub_logo.png"
 #>
 
 param(
