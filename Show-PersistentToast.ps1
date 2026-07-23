@@ -1,4 +1,39 @@
+<#
+.SYNOPSIS
+    Displays a persistent (reminder-scenario) Windows toast notification.
 
+.DESCRIPTION
+    Uses the Windows Runtime (WinRT) notification APIs to show a toast notification
+    with the "reminder" scenario, which keeps the toast on screen until the user
+    dismisses it, rather than disappearing automatically. Optionally displays an
+    icon/image alongside the message.
+
+    If -AppId is not supplied, the script looks for the Workspace ONE Intelligent
+    Hub app and uses its AppID so the toast is attributed to Intelligent Hub;
+    otherwise it falls back to a PowerShell AppID.
+
+    Requires Windows 10/11.
+
+.PARAMETER Title
+    The bold header text shown at the top of the toast notification.
+
+.PARAMETER Message
+    The body text shown below the title.
+
+.PARAMETER AppId
+    The Application User Model ID (AUMID) the toast notification is shown under.
+    Defaults to the `Workspace ONE Intelligent Hub` AppID if installed, otherwise
+    to a PowerShell AppID.
+
+.PARAMETER ImageSrc
+    Optional path to an image file to display in the toast below the Message. Tested with PNG.
+
+.EXAMPLE
+    .\Show-PersistentToast.ps1 -Title "Reboot Required" -Message "Please save your work and restart your device."
+
+.EXAMPLE
+    .\Show-PersistentToast.ps1 -Title "Update Available" -Message "A new app update is ready to install." -ImageSrc "C:\Images\icon.png"
+#>
 
 param(
     [Parameter(Mandatory)]
